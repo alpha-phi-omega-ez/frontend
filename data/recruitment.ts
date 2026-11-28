@@ -1,4 +1,4 @@
-export const Semester = "Fall 2026";
+export const Semester = "Spring 2027";
 
 interface Event {
   title: string;
@@ -12,46 +12,45 @@ export const Events: Event[] = [
   {
     title: "Card Making",
     description: "Make cards for hospitalized children",
-    date: "Monday, August 31st, 2026",
-    time: "6 pm to 7 pm",
-    location: "Union Shelnutt Gallery",
+    date: "Thursday, January 14th, 2027",
+    time: "5 pm to 7 pm",
+    location: "Union Room 3202",
   },
   {
-    title: "Presentation Night",
+    title: "Resume Workshop",
     description:
-      "Learn how to present in a professional setting!",
-    date: "Thursday, September 3rd, 2026",
+      "Boost how your resume looks, or make one if you don't have one!",
+    date: "Wednesday, January 20th, 2027",
     time: "6 pm to 7 pm",
-    location: "Union Phalanx Room",
+    location: "Union Shelnutt Gallery 3606",
   },
   {
     title: "Bob Ross Night",
     description: "Paint along with Bob Ross and meet APO brothers",
-    date: "Friday, September 4th, 2026",
+    date: "Friday, January 22nd, 2027",
     time: "6 pm to 9 pm",
-    location: "Union Shelnutt Gallery",
+    location: "Union Room 3202",
   },
   {
-    title: "Board Games, Apple Cider, and Cookies",
+    title: "Can Sorting - Mohawk Hudson Humane Society",
+    description: "Sort cans at MHHS! Meet at the APO Office, Union 3420, at 1:30pm to drive over.",
+    date: "Saturday, January 23rd, 2027",
+    time: "2 pm to 4 pm",
+    location: "Mohawk Hudson Humane Society",
+  },
+  {
+    title: "Board Games, Hot Cocoa, and Cookies",
     description: "Join us for a night of fun and relaxation!",
-    date: "Tuesday, September 8th, 2026",
+    date: "Tuesday, January 26th, 2027",
     time: "7 pm to 9 pm",
-    location: "Low 4040",
+    location: "Location TBA",
   },
-  {
-    title: "Dog Toy Crafting",
-    description:
-      "Make dog toys out of old shirts",
-    date: "Thursday, September 10th, 2026",
-    time: "5 pm to 7 pm",
-    location: "Union Shelnutt Gallery",
-  },
+
   {
     title: "Welcome Dinner",
-    description:
-      "Join the Members of Alpha Phi Omega, a national service fraternity in welcoming the potential new members with a delicious meal!",
-    date: "Friday, September 11th, 2026",
-    time: "6 pm to 9 pm",
-    location: "Union Shelnutt Gallery",
+    description: "Join the Members of Alpha Phi Omega, a national service fraternity in welcoming the potential new members with a delicious meal!",
+    date: "Friday, January 29th, 2027",
+    time: "7 pm to 9 pm",
+    location: "Union Shelnutt Gallery 3606",
   },
 ];
