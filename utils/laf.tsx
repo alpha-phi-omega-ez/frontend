@@ -28,10 +28,12 @@ async function convertFormToParams(formData: Record<string, string>) {
 export async function fetchLAFItems(
   formData: Record<string, string>,
   dispatch: (action: { type: "SET_ITEMS"; payload: LAFItem[] }) => void,
-  logout: () => void
+  logout: () => void,
+  archived: boolean = false
 ) {
   // Prepare params based on form data
   const params = await convertFormToParams(formData);
+  params.set("archived", String(archived));
 
   try {
     // Make the fetch request
@@ -104,4 +106,33 @@ export async function fetchNewLostReports(
     const json = await data.json();
     setNewLostReports(json.data);
   }
+}
+
+function getBackendServer(): string {
+  const backendServer = process.env.NEXT_PUBLIC_BACKEND_SERVER;
+  if (!backendServer) {
+    throw new Error("NEXT_PUBLIC_BACKEND_SERVER is not configured");
+  }
+  return backendServer;
+}
+
+export async function fetchLAFData<T extends unknown[]>(path: string): Promise<T> {
+  /** Types and locations are admin managed, cache for 1 hour. */
+  const LAF_REVALIDATE_SECONDS = 60 * 60;
+
+  const response = await fetch(`${getBackendServer()}${path}`, {
+    next: { revalidate: LAF_REVALIDATE_SECONDS },
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch ${path}: ${response.status}`);
+  }
+
+  const json = (await response.json()) as { data?: unknown };
+
+  if (!Array.isArray(json.data)) {
+    throw new Error(`Invalid data for ${path}: expected an array`);
+  }
+
+  return json.data as T;
 }

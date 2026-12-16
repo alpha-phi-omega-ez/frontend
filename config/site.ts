@@ -104,6 +104,10 @@ export const siteConfig = {
       href: "https://sites.google.com/apoez.org/apoezmoneytool/home",
     },
     {
+      label: "Lost and Found",
+      href: "/laf/admin",
+    },
+    {
       label: "Loaner Tech",
       href: "/loanertech/admin",
     }

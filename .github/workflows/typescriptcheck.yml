@@ -23,4 +23,4 @@ jobs:
         run: npm ci
 
       - name: Typescript check
-        run: tsc --noEmit
+        run: npm run typecheck
