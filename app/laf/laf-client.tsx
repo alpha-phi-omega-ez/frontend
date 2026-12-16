@@ -72,6 +72,7 @@ export default function LAFClient({ lafTypes, lafLocations }: LAFClientProps) {
               view={view}
               setSwitchToLostReport={setSwitchToLostReport}
               setView={setView}
+              archive={false}
             />
           </div>
           <div

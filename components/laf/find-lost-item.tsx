@@ -25,7 +25,7 @@ interface LostItemsFormData {
   id: string;
 }
 
-interface LostItemstFormProps {
+interface LostItemsFormProps {
   lafTypes: string[];
   lafLocations: string[];
   view: string;
@@ -33,6 +33,7 @@ interface LostItemstFormProps {
     SetStateAction<Record<string, string> | null>
   >;
   setView: Dispatch<SetStateAction<ViewState>>;
+  archive: boolean;
 }
 
 export default function LostItems({
@@ -41,7 +42,8 @@ export default function LostItems({
   view,
   setSwitchToLostReport,
   setView,
-}: LostItemstFormProps) {
+  archive,
+}: LostItemsFormProps) {
   const { logout, auth } = useAuth();
   const isAuthenticated = auth.isAuthenticated;
 
