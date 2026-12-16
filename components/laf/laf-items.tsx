@@ -1,4 +1,4 @@
-import { LAFItem } from "@/types/laf";
+import { ArchivedLAFItem, LAFItem } from "@/types/laf";
 import {
   Table,
   TableHeader,
@@ -7,6 +7,7 @@ import {
   TableRow,
   TableCell,
   getKeyValue,
+  Chip,
 } from "@heroui/react";
 import { useDisclosure } from "@heroui/react";
 import { EditIcon, LeaveIcon } from "@/components/icons";
@@ -22,6 +23,7 @@ interface LAFItemsProps {
   lafLocations: string[];
   updateTable: () => void;
   edit: boolean;
+  archived?: boolean;
 }
 
 export default function LAFItems({
@@ -30,6 +32,7 @@ export default function LAFItems({
   lafLocations,
   updateTable,
   edit,
+  archived,
 }: LAFItemsProps) {
   const columns = [
     {
@@ -52,13 +55,21 @@ export default function LAFItems({
       key: "date",
       label: "Date",
     },
+    ...(archived
+      ? [
+        {
+          key: "found",
+          label: "Found",
+        },
+      ]
+      : []),
     ...(edit
       ? [
-          {
-            key: "actions",
-            label: "Actions",
-          },
-        ]
+        {
+          key: "actions",
+          label: "Actions",
+        },
+      ]
       : []),
   ];
 
@@ -162,6 +173,13 @@ export default function LAFItems({
                     item.type.charAt(0) + item.id
                   ) : columnKey === "description" ? (
                     <DescriptionCell description={item.description} />
+                  ) : columnKey === "found" ? (
+                    <Chip
+                      color={(item as ArchivedLAFItem).found ? "success" : "danger"}
+                      variant="flat"
+                    >
+                      {(item as ArchivedLAFItem).found ? "Yes" : "No"}
+                    </Chip>
                   ) : (
                     getKeyValue(item, columnKey)
                   )}

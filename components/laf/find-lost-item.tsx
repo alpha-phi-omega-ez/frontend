@@ -28,11 +28,11 @@ interface LostItemsFormData {
 interface LostItemsFormProps {
   lafTypes: string[];
   lafLocations: string[];
-  view: string;
-  setSwitchToLostReport: Dispatch<
+  view?: string;
+  setSwitchToLostReport?: Dispatch<
     SetStateAction<Record<string, string> | null>
   >;
-  setView: Dispatch<SetStateAction<ViewState>>;
+  setView?: Dispatch<SetStateAction<ViewState>>;
   archive: boolean;
 }
 
@@ -163,7 +163,9 @@ export default function LostItems({
 
   useEffect(() => {
     if (isAuthenticated) {
-      if (view !== "Find Lost Item") {
+      if (view === undefined || view === "Find Lost Item") {
+        fetchLAFItems({ ...state.formData }, dispatch, logout, archive);
+      } else {
         reset();
         setValue("date", parseDate(new Date().toISOString().split("T")[0]).toString());
         setValue("dateFilter", "Before");
@@ -179,23 +181,22 @@ export default function LostItems({
             id: "",
           },
         });
-      } else {
-        fetchLAFItems({ ...state.formData }, dispatch, logout);
       }
     }
-  }, [view]);
+  }, [view, isAuthenticated]);
 
   const handleChange = (name: keyof LostItemsFormData, value: string) => {
     dispatch({ type: "SET_FIELD", payload: { name, value } });
     // Trigger the fetch when form data changes
-    fetchLAFItems({ ...state.formData, [name]: value }, dispatch, logout);
+    fetchLAFItems({ ...state.formData, [name]: value }, dispatch, logout, archive);
   };
 
   const updateTable = () => {
-    fetchLAFItems({ ...state.formData }, dispatch, logout);
+    fetchLAFItems({ ...state.formData }, dispatch, logout, archive);
   };
 
   const onSubmit = async () => {
+    if (!setView || !setSwitchToLostReport) return;
     setView("Submit Lost Report");
     setSwitchToLostReport({ ...state.formData });
     reset();
@@ -336,7 +337,7 @@ export default function LostItems({
           onChange={(e) => dispatch({ type: "SET_DEBOUNCE_VALUE", payload: { field: "descriptionChange", value: e.target.value } })}
         />
 
-        {!state.emptyForm && state.idChange === "" && (
+        {!archive && !state.emptyForm && state.idChange === "" && (
           <Button color="primary" type="submit">
             Create Lost Report
           </Button>
@@ -347,7 +348,8 @@ export default function LostItems({
         lafTypes={lafTypes}
         lafLocations={lafLocations}
         updateTable={updateTable}
-        edit={true}
+        edit={!archive}
+        archived={archive}
       />
     </>
   );

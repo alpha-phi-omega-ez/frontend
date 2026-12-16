@@ -14,8 +14,14 @@ export type LAFItem = {
   location: string;
   date: string;
   description: string;
-  found: string;
+};
+
+export type ArchivedLAFItem = LAFItem & {
+  found: boolean;
   archived: string;
+  name: string;
+  email: string;
+  returned: string;
 };
 
 export type LostReportItem = {

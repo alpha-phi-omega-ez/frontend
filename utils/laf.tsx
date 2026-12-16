@@ -28,10 +28,12 @@ async function convertFormToParams(formData: Record<string, string>) {
 export async function fetchLAFItems(
   formData: Record<string, string>,
   dispatch: (action: { type: "SET_ITEMS"; payload: LAFItem[] }) => void,
-  logout: () => void
+  logout: () => void,
+  archived: boolean = false
 ) {
   // Prepare params based on form data
   const params = await convertFormToParams(formData);
+  params.set("archived", String(archived));
 
   try {
     // Make the fetch request
@@ -113,7 +115,6 @@ function getBackendServer(): string {
   }
   return backendServer;
 }
-
 
 export async function fetchLAFData<T extends unknown[]>(path: string): Promise<T> {
   /** Types and locations are admin managed, cache for 1 hour. */
