@@ -2,6 +2,9 @@
 const nextConfig = {
   cacheComponents: true,
   reactStrictMode: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   async redirects() {
     return [
       {

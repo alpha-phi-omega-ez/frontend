@@ -16,10 +16,10 @@ export default function ScholarshipPage() {
         <p className="mt-5"></p>
       </div>
       <p className="mb-4">
-        Every year, RPI's chapter of Alpha Phi Omega recognizes first-year 
-        students with exemplary backgrounds in service and leadership with 
-        the Freshman Community Service Award. The award was started in the 
-        1975-76 school year at RPI to celebrate the Institute's 150th anniversary. 
+        Every year, RPI&apos;s chapter of Alpha Phi Omega recognizes first-year
+        students with exemplary backgrounds in service and leadership with
+        the Freshman Community Service Award. The award was started in the
+        1975-76 school year at RPI to celebrate the Institute&apos;s 150th anniversary.
         1995 was the last time the scholarship was awarded for almost ten years, 
         due to the difficulty in obtaining and going through hundreds or thousands 
         of RPI Admissions records.  In 2003, the scholarship was started again by 
