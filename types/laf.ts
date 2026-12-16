@@ -18,9 +18,9 @@ export type LAFItem = {
 
 export type ArchivedLAFItem = LAFItem & {
   found: boolean;
-  archived: string;
-  name: string;
-  email: string;
+  archived: boolean;
+  name: string | null;
+  email: string | null;
   returned: string;
 };
 
