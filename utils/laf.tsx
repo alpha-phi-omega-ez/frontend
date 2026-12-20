@@ -59,6 +59,52 @@ export async function fetchLAFItems(
   }
 }
 
+export async function downloadArchivedLAFItemsCSV(
+  formData: Record<string, string>,
+  logout: () => void
+) {
+  // Prepare params based on form data so the export matches the current filters
+  const params = await convertFormToParams(formData);
+
+  try {
+    // Make the fetch request
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_BACKEND_SERVER}/laf/items/csv/?${params}`,
+      {
+        method: "GET",
+        credentials: "include",
+      }
+    );
+
+    if (!response.ok) {
+      if (response.status === 401) {
+        logout();
+      } else {
+        console.error("Failed to download LAF items CSV", response);
+      }
+      return;
+    }
+
+    const blob = await response.blob();
+    const disposition = response.headers.get("Content-Disposition");
+    const match = disposition?.match(/filename="?([^";]+)"?/);
+    const filename =
+      match?.[1] ??
+      `archived-laf-items-${new Date().toISOString().split("T")[0]}.csv`;
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
 export async function fetchLostReportItems(
   formData: Record<string, string>,
   dispatch: (action: { type: "SET_ITEMS"; payload: LostReportItem[] }) => void,

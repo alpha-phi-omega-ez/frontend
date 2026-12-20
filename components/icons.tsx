@@ -876,6 +876,49 @@ export const LeaveIcon: React.FC<IconSvgProps> = ({
   );
 };
 
+export const DownloadIcon: React.FC<IconSvgProps> = ({
+  size = 24,
+  width,
+  height,
+  ...props
+}) => {
+  return (
+    <svg
+      height={size || height}
+      viewBox="0 0 24 24"
+      width={size || width}
+      {...props}
+    >
+      <path
+        d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+      <polyline
+        fill="none"
+        points="7 10 12 15 17 10"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+      />
+      <line
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        x1="12"
+        x2="12"
+        y1="15"
+        y2="3"
+      />
+    </svg>
+  );
+};
+
 export const ChevronDown: React.FC<IconSvgProps> = ({
   size = 24,
   width,

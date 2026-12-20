@@ -10,11 +10,12 @@ import {
   Input,
 } from "@heroui/react";
 import { parseDate } from "@internationalized/date";
-import { useEffect, useReducer, Dispatch, SetStateAction } from "react";
+import { useEffect, useReducer, Dispatch, SetStateAction, useState } from "react";
 import LAFItems from "./laf-items";
 import { LAFItem, ViewState } from "@/types/laf";
-import { fetchLAFItems } from "@/utils/laf";
+import { downloadArchivedLAFItemsCSV, fetchLAFItems } from "@/utils/laf";
 import { useAuth } from "@/context/AuthContext";
+import { DownloadIcon } from "@/components/icons";
 
 interface LostItemsFormData {
   type: string;
@@ -46,6 +47,13 @@ export default function LostItems({
 }: LostItemsFormProps) {
   const { logout, auth } = useAuth();
   const isAuthenticated = auth.isAuthenticated;
+  const [isDownloading, setIsDownloading] = useState(false);
+
+  const handleDownloadCSV = async () => {
+    setIsDownloading(true);
+    await downloadArchivedLAFItemsCSV({ ...state.formData }, logout);
+    setIsDownloading(false);
+  };
 
   const {
     register,
@@ -336,6 +344,17 @@ export default function LostItems({
           isInvalid={!!errors.description}
           onChange={(e) => dispatch({ type: "SET_DEBOUNCE_VALUE", payload: { field: "descriptionChange", value: e.target.value } })}
         />
+
+        {archive && (
+          <Button
+            color="primary"
+            startContent={<DownloadIcon />}
+            isLoading={isDownloading}
+            onPress={handleDownloadCSV}
+          >
+            Download as CSV
+          </Button>
+        )}
 
         {!archive && !state.emptyForm && state.idChange === "" && (
           <Button color="primary" type="submit">

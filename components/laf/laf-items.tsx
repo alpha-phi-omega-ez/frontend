@@ -61,6 +61,18 @@ export default function LAFItems({
           key: "found",
           label: "Found",
         },
+        {
+          key: "name",
+          label: "Name",
+        },
+        {
+          key: "email",
+          label: "Email",
+        },
+        {
+          key: "returned",
+          label: "Returned",
+        },
       ]
       : []),
     ...(edit
@@ -180,6 +192,12 @@ export default function LAFItems({
                     >
                       {(item as ArchivedLAFItem).found ? "Yes" : "No"}
                     </Chip>
+                  ) : columnKey === "name" ? (
+                    (item as ArchivedLAFItem).name ?? "—"
+                  ) : columnKey === "email" ? (
+                    (item as ArchivedLAFItem).email ?? "—"
+                  ) : columnKey === "returned" ? (
+                    (item as ArchivedLAFItem).returned
                   ) : (
                     getKeyValue(item, columnKey)
                   )}
